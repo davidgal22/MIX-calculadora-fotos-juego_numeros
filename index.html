@@ -1,0 +1,103 @@
+<!DOCTYPE html> <!-- Declara el tipo de documento como HTML5 -->
+<html lang="es"> <!-- Inicia el documento HTML y define el idioma como español -->
+<head> 
+    <meta charset="UTF-8"> <!-- Configura la codificación de caracteres en UTF-8 para admitir caracteres especiales -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que el diseño sea responsive en dispositivos móviles -->
+    <title>calculadora</title> <!-- Título de la página que se muestra en la pestaña del navegador -->
+    <script src="script.js"></script> <!-- Enlace al archivo JavaScript externo -->
+    <link rel="stylesheet" href="style.css"> <!-- Enlace al archivo CSS externo -->
+</head>
+<body> <!-- Cuerpo del documento HTML -->
+
+    <!-- Sección para seleccionar una imagen de fondo -->
+    <div id="seleccionFondo">
+        <h2>Selecciona un fondo:</h2> <!-- Título de la sección -->
+        <img src="/imagenes/fondo1.jpg" onclick="cambiarFondo('fondo1.jpg')"> <!-- Imagen de fondo con evento onclick -->
+        <img src="/imagenes/cascada2.avif" onclick="cambiarFondo('cascada2.avif')"> <!-- Otra imagen de fondo -->
+        <img src="/imagenes/pasarela.jpg" onclick="cambiarFondo('pasarela.jpg')"> <!-- Otra imagen de fondo -->
+        <img src="/imagenes/playa.webp" onclick="cambiarFondo('playa.webp')"> <!-- Otra imagen de fondo -->
+    </div>
+    <hr> <!-- Línea horizontal para separar secciones -->
+
+    <!-- Calculadora -->
+    <h1>CALCULADORA</h1> <!-- Título principal de la calculadora -->
+    
+    <!-- Botones de la calculadora -->
+    <button onclick="digitos('7')">7</button> <!-- Botón con el número 7 -->
+    <button onclick="digitos('8')">8</button> <!-- Botón con el número 8 -->
+    <button onclick="digitos('9')">9</button> <!-- Botón con el número 9 -->
+    <button onclick="signos('+')">+</button> <!-- Botón para la suma -->
+    <br> <!-- Salto de línea -->
+
+    <button onclick="digitos('4')">4</button> <!-- Botón con el número 4 -->
+    <button onclick="digitos('5')">5</button> <!-- Botón con el número 5 -->
+    <button onclick="digitos('6')">6</button> <!-- Botón con el número 6 -->
+    <button onclick="signos('-')">-</button> <!-- Botón para la resta -->
+    <br> <!-- Salto de línea -->
+
+    <button onclick="digitos('1')">1</button> <!-- Botón con el número 1 -->
+    <button onclick="digitos('2')">2</button> <!-- Botón con el número 2 -->
+    <button onclick="digitos('3')">3</button> <!-- Botón con el número 3 -->
+    <button onclick="signos('*')">*</button> <!-- Botón para la multiplicación -->
+    <br> <!-- Salto de línea -->
+
+    <button onclick="digitos('0')">0</button> <!-- Botón con el número 0 -->
+    <button onclick="signos('%')">%</button> <!-- Botón para el módulo (resto de una división) -->
+    <button onclick="signos('/')">/</button> <!-- Botón para la división -->
+    <button onclick="calcularResultado()">=</button> <!-- Botón para calcular el resultado -->
+    <br> <!-- Salto de línea -->
+
+    <button onclick="calcularFactorial()">!</button> <!-- Botón para calcular el factorial -->
+    <button onclick="limpiarCalculadora()">C</button> <!-- Botón para limpiar la calculadora -->
+    <br> <!-- Salto de línea -->
+
+    <input type="text" id="resultado" value=""> <!-- Campo de texto donde se muestra el resultado de la operación -->
+    
+    <hr> <!-- Línea horizontal para separar secciones -->
+
+    <!-- Galería de imágenes -->
+    <div id="galeria">
+        <h2>Pasa el ratón sobre una imagen:</h2> <!-- Instrucción para la galería -->
+        <img src="/imagenes/luna.jpg" class="miniatura" onmouseover="mostrarGrande(this)" onmouseout="ocultarGrande()"> <!-- Imagen con efecto hover -->
+        <img src="/imagenes/noche1.jpg" class="miniatura" onmouseover="mostrarGrande(this)" onmouseout="ocultarGrande()"> <!-- Imagen con efecto hover -->
+        <img src="/imagenes/arboles.jpg" class="miniatura" onmouseover="mostrarGrande(this)" onmouseout="ocultarGrande()"> <!-- Imagen con efecto hover -->
+        <img src="/imagenes/noche2.jpg" class="miniatura" onmouseover="mostrarGrande(this)" onmouseout="ocultarGrande()"> <!-- Imagen con efecto hover -->
+    </div>
+
+    <!-- Contenedor para mostrar la imagen en grande -->
+    <div>
+        <center><img id="imagenGrande"></center> <!-- Imagen grande que aparece al pasar el ratón -->
+    </div>
+    <br><br> <!-- Espacios en blanco -->
+
+    <hr> <!-- Línea horizontal para separar secciones -->
+
+    <!-- Sección de traducción -->
+    <div id="traduccion">
+        <h2>La traducción de la serie Silicon Valley en diferentes idiomas</h2> <!-- Título de la sección -->
+        <select id="traductor" onchange="cambiarIdioma()"> <!-- Menú desplegable para seleccionar idioma -->
+            <option value="español">Español</option> <!-- Opción para español -->
+            <option value="ingles">Inglés</option> <!-- Opción para inglés -->
+            <option value="frances">Francés</option> <!-- Opción para francés -->
+            <option value="chino">Chino</option> <!-- Opción para chino -->
+        </select>
+        <br><br> <!-- Espacios en blanco -->
+        
+        <p id="descripcion">Silicon Valley es una comedia que sigue a un grupo de programadores que crean una startup 
+            de tecnología en el competitivo y caótico mundo de Silicon Valley. La serie explora sus luchas 
+            para lanzar su innovador software mientras enfrentan obstáculos empresariales, personales y éticos.
+            A través de situaciones absurdas y personajes excéntricos, satiriza la cultura de la tecnología 
+            y el emprendimiento.</p> <!-- Texto de la serie que se traducirá según la opción seleccionada -->
+    </div>
+
+    <!-- Sección del juego de adivinanza -->
+    <div id="juego">
+        <button id="inicioBtn" onclick="iniciarJuego()">Empezar Partida</button> <!-- Botón para iniciar el juego -->
+        <div id="mensaje"></div> <!-- Mensaje donde se mostrarán pistas y resultados -->
+        <input type="number" id="intento" placeholder="Ingresa un número"> <!-- Campo de entrada para el número -->
+        <button id="verificarBtn" onclick="verificarIntento()">Verificar</button> <!-- Botón para verificar el número ingresado -->
+        <button id="nuevoJuegoBtn" onclick="nuevoJuego()" style="display: none;">Jugar de nuevo</button> <!-- Botón para reiniciar el juego -->
+    </div>
+
+</body> <!-- Fin del cuerpo del documento -->
+</html> <!-- Fin del documento HTML -->

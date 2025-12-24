@@ -1,0 +1,37 @@
+body {  
+    text-align: center; /* Centra todo el texto en el cuerpo de la página */
+    background-color: rgb(190, 241, 241); /* Define el color de fondo de la página */
+}
+
+#resultado {  
+    border: 1px solid green; /* Agrega un borde verde alrededor del campo de resultado */
+}
+
+#seleccionFondo img {  
+    width: 150px; /* Define el ancho de las imágenes de fondo */
+    margin: 5px; /* Agrega un margen de 5px alrededor de cada imagen */
+    border-radius: 10px; /* Redondea las esquinas de las imágenes */
+}
+
+#seleccionFondo img:hover {  
+    transform: scale(1.1); /* Hace que la imagen aumente de tamaño al pasar el cursor sobre ella */
+}
+
+#galeria img {  
+    width: 25px; /* Define el ancho de las imágenes en la galería */
+    height: 25px; /* Define la altura de las imágenes en la galería */
+    margin: 5px; /* Agrega un margen de 5px alrededor de cada imagen */
+    border-radius: 5px; /* Redondea las esquinas de las imágenes */
+}
+
+#imagenGrande {  
+    width: 250px; /* Define el ancho de la imagen grande */
+    height: 250px; /* Define la altura de la imagen grande */
+    border-radius: 50px; /* Redondea las esquinas de la imagen grande */
+    display: none; /* Oculta la imagen grande por defecto */
+}
+
+#descripcion {  
+    border: 2px solid green; /* Agrega un borde verde alrededor de la descripción */
+    border-radius: 5px; /* Redondea las esquinas del borde */
+}
